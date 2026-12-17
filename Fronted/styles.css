@@ -90,3 +90,42 @@ body {
     }
 }
 
+/* Proyectos */
+/* Centra todo el bloque de proyectos */
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Pone los proyectos en fila y centrados */
+main .proyectos {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Estilo de cada tarjeta de proyecto */
+main .proyectos a {
+  width: 280px;
+  text-decoration: none;
+  color: #111;
+  text-align: center;
+}
+
+/* Hace que ambas imágenes tengan exactamente el mismo tamaño */
+main .proyectos img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+} 
+
+/* Espacio y estilo del título */
+main .proyectos h3 {
+  margin-top: 12px;
+  font-size: 18px;
+}
