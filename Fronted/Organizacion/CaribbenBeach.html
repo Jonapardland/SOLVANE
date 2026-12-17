@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,6 +28,73 @@
     </nav>
 
 
+
+    <main>
+        <section class="carrusel" aria-label="Galería">
+            <div class="escenario">
+                <div class="pista">
+                <img src="../../Multimedia/Proyectos/CaribbeanBeach/Principal.png" alt="Caribbean Beach Resort, vista 1">
+                <img src="../../Multimedia/Proyectos/CaribbeanBeach/segundo.png" alt="Caribbean Beach Resort, vista 2">
+                <img src="../../Multimedia/Proyectos/CaribbeanBeach/tercero.png" alt="Caribbean Beach Resort, vista 3">
+                <img src="../../Multimedia/Proyectos/CaribbeanBeach/cuarto.png" alt="Caribbean Beach Resort, vista 4">
+                </div>
+                <button type="button" class="flecha ant" aria-label="Anterior">&#8249;</button>
+                <button type="button" class="flecha sig" aria-label="Siguiente">&#8250;</button>
+            </div>
+            <div class="miniaturas">
+                <button type="button" aria-label="Ver imagen 1"><img src="../../Multimedia/Proyectos/CaribbeanBeach/Principal.png" alt=""></button>
+                <button type="button" aria-label="Ver imagen 2"><img src="../../Multimedia/Proyectos/CaribbeanBeach/segundo.png" alt=""></button>
+                <button type="button" aria-label="Ver imagen 3"><img src="../../Multimedia/Proyectos/CaribbeanBeach/tercero.png" alt=""></button>
+                <button type="button" aria-label="Ver imagen 4"><img src="../../Multimedia/Proyectos/CaribbeanBeach/cuarto.png" alt=""></button>
+            </div>
+        </section>
+
+        <section class="ficha">
+            <h1>Caribbean Beach Resort – Modelado BIM</h1>
+            <dl>
+                <dt>Cliente / Constructora</dt><dd>Marval S.A.S.</dd>
+                <dt>Ubicación</dt><dd>Playa Salguero, Santa Marta, Colombia</dd>
+                <dt>Año</dt><dd>2025 – 2026</dd>
+                <dt>Alcance</dt><dd>Desarrollo de modelado arquitectónico BIM (Revit) para las tres torres de vivienda turística del complejo (Torre Cabo, Torre Sierra y Torre Tayrona, que suman 933 unidades), incluyendo familias paramétricas y acabados interiores.</dd>
+            </dl>
+        </section>
+
+        <dialog class="visor"><img src="" alt=""></dialog>
+    </main>
+
+    <script>
+    const pista = document.querySelector(".pista");
+    const fotos = [...pista.children];
+    const visor = document.querySelector(".visor");
+    const minis = [...document.querySelectorAll(".miniaturas button")];
+    let actual = 0;
+
+    function marcar(i) {
+        actual = i;
+        minis.forEach((m, j) => m.classList.toggle("activa", i === j));
+    }
+    function ir(i) {
+        const destino = (i + fotos.length) % fotos.length;
+        pista.scrollTo({ left: destino * pista.clientWidth, behavior: "smooth" });
+    }
+
+    document.querySelector(".ant").addEventListener("click", () => ir(actual - 1));
+    document.querySelector(".sig").addEventListener("click", () => ir(actual + 1));
+    minis.forEach((m, i) => m.addEventListener("click", () => ir(i)));
+    pista.addEventListener("scroll", () => marcar(Math.round(pista.scrollLeft / pista.clientWidth)));
+    document.addEventListener("keydown", e => {
+        if (visor.open) return;
+        if (e.key === "ArrowLeft") ir(actual - 1);
+        if (e.key === "ArrowRight") ir(actual + 1);
+    });
+    fotos.forEach(img => img.addEventListener("click", () => {
+        visor.firstElementChild.src = img.src;
+        visor.firstElementChild.alt = img.alt;
+        visor.showModal();
+    }));
+    visor.addEventListener("click", () => visor.close());
+    marcar(0);
+    </script>
 
   <script src="../Transicion/TransicionLogo.js"></script>
   

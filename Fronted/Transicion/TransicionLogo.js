@@ -1,9 +1,12 @@
+// Ruta del logo calculada desde este archivo, así funciona en cualquier carpeta
+const LOGO_SOLVANE = new URL("../../Multimedia/LogoSolvane.jpg", document.currentScript.src).href;
+
 class TransicionLogo {
   constructor({
-    rutaLogo = "../Multimedia/LogoSolvane.jpg",
+    rutaLogo = LOGO_SOLVANE,
     duracionSalida = 1500,
     duracionEntrada = 500,
-    selectorEnlaces = ".header a"
+    selectorEnlaces = "a[href]"
   } = {}) {
     this.rutaLogo = rutaLogo;
     this.duracionSalida = duracionSalida;
@@ -34,30 +37,44 @@ class TransicionLogo {
 
   
   verificarEntrada() {
-    if (sessionStorage.getItem("transicionActiva") === "true") {
-      this.overlay.classList.add("activa");
-      sessionStorage.removeItem("transicionActiva");
+    const [navegacion] = performance.getEntriesByType("navigation");
+    const volvio = navegacion && navegacion.type === "back_forward";
 
-      setTimeout(() => {
-        this.overlay.classList.remove("activa");
-      }, this.duracionEntrada);
+    if (volvio || sessionStorage.getItem("transicionActiva") === "true") {
+      this.mostrarEntrada();
     }
+
+    // Botón atrás/adelante cuando el navegador restaura la página desde caché
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) this.mostrarEntrada();
+    });
   }
 
- 
+  mostrarEntrada() {
+    sessionStorage.removeItem("transicionActiva");
+    this.overlay.classList.add("activa");
+
+    setTimeout(() => {
+      this.overlay.classList.remove("activa");
+    }, this.duracionEntrada);
+  }
+
   configurarEnlaces() {
     document.querySelectorAll(this.selectorEnlaces).forEach(enlace => {
       enlace.addEventListener("click", (e) => {
-        const destino = enlace.getAttribute("href");
+        const href = enlace.getAttribute("href");
+        const destino = new URL(enlace.href);
 
-        
-        const paginaActual = window.location.pathname.split("/").pop() || "index.html";
-        if (!destino || destino.startsWith("#") || destino === paginaActual) {
+        // No interceptar anclas, correos, sitios externos ni "abrir en pestaña nueva"
+        if (!href || href.startsWith("#") || enlace.target === "_blank" ||
+            destino.protocol !== location.protocol || destino.host !== location.host ||
+            destino.pathname === location.pathname ||
+            e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
           return;
         }
 
         e.preventDefault();
-        this.navegarA(destino);
+        this.navegarA(destino.href);
       });
     });
   }
