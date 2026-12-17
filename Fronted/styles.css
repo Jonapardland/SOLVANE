@@ -43,7 +43,7 @@ body {
     justify-content: flex-start; 
     gap: 35px; 
     padding: 12px 40px;
-    background-color: #f8f9fa; 
+    background-color: #ffffff; 
     border-bottom: 1px solid #eeeeee; 
 }
 
@@ -91,44 +91,119 @@ body {
 }
 
 /* Proyectos */
-/* Centra todo el bloque de proyectos */
 main {
-  max-width: 1100px;
+  max-width: 1580px;
   margin: 40px auto;
-  padding: 0 20px;
+  padding: 0 40px;
 }
 
-/* Pone los proyectos en fila y centrados */
+/* Cuadrícula fija de 3 columnas iguales */
 main .proyectos {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 40px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
 }
 
-/* Estilo de cada tarjeta de proyecto */
+/* Estilo de cada tarjeta */
 main .proyectos a {
-  width: 280px;
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
   color: #111;
-  text-align: center;
+  background-color: #f6f6f6;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Hace que ambas imágenes tengan exactamente el mismo tamaño */
+main .proyectos a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* Imagen más panorámica (como en la referencia) */
 main .proyectos img {
   width: 100%;
-  height: 220px;
+  aspect-ratio: 16 / 10; /* Baja la altura de la imagen */
   object-fit: cover;
-  border-radius: 8px;
   display: block;
-} 
-
-/* Espacio y estilo del título */
-main .proyectos h3 {
-  margin-top: 12px;
-  font-size: 18px;
 }
+
+/* Caja inferior más alta y espaciosa */
+main .proyectos .info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 28px 32px; /* Más aire arriba y abajo */
+  flex: 1;
+}
+
+main .proyectos .textos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+main .proyectos h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 400;
+  color: #1a1a1a;
+  line-height: 1.25;
+  text-align: left;
+}
+
+main .proyectos h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #555;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* Botón circular forzado a quedarse dentro de .info a la derecha */
+main .proyectos .flecha {
+  position: static; /* Evita que se suba a la imagen por otros estilos */
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+main .proyectos a:hover .flecha {
+  transform: translateX(4px);
+  background-color: #111;
+  color: #fff;
+}
+
+
+/* Adaptación para tablets y celulares */
+@media (max-width: 1024px) {
+  main .proyectos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 0 20px;
+  }
+  main .proyectos {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
 /* Ficha y galería de proyecto */
 .ficha h1 { font-size: 26px; margin-bottom: 20px; }
@@ -156,4 +231,12 @@ main .proyectos h3 {
   .miniaturas button { width: 72px; height: 72px; }
   .ant { left: 4px; }
   .sig { right: 4px; }
+}
+
+.footer {
+    background-color: #f7f7f7;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    color: #125481;
 }
